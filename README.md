@@ -19,14 +19,23 @@ three layers in one world:
 
 ## Where it stands
 
-In calibration the ratchet reproduces: a population with a channel reaches tree depth 4 while no
-unaided life gets past 2, and mean level differs by two orders of magnitude. **Binding does not.**
-`symbols+fixed` — which has no within-life plasticity and therefore cannot acquire anything — climbs
-as well as `symbols`, and `bind_gain_plastic` sits at ~0. The population is ratcheting by
-chance-matching against a record that raises the odds, not by anyone reading it.
+The record is now observation-only: success depends on choosing the viable branch and on nothing
+else, asserted by `test_record_cannot_change_the_odds` (two runs differing only in `social_thresh`
+must have identical trajectories). This removed the defect where `symbols+fixed`, which cannot read
+anything, climbed as well as `symbols` by collecting a world-granted boost one attempt in four.
 
-That is the honest state, and the gate condition exists precisely to catch it. Do not read the
-depth numbers as culture until `symbols+fixed` separates from `symbols`.
+**The preconditions currently fail.** Removing that boost took the solo ceiling with it: 43% of
+unaided lives now reach 2+ rungs and unaided agents reach the bottom of the tree, so "no individual
+could have worked this out alone" is not true in this configuration. Sweeps of `wrong_cost_mult`
+(4/10/25/60) and `branches` (4/8/16) are recorded in the notebook; none passes.
+
+The reason is structural rather than a tuning miss: a reader advances at `p_disc` and a blind agent
+at `p_disc / branches`, and that ratio is `branches` regardless of every other parameter. Making it
+large enough to block blind climbing pushes the population onto the injection floor. One bit per
+rung cannot give both an informational record and a solo ceiling. Resolving it is a design decision.
+
+Do not read the depth numbers as culture, and do not read them as a ratchet either until the
+preconditions cell passes.
 
 ## Running it
 
