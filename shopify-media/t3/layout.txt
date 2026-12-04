@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+    <title>{% if template.name == 'index' %}NVR Baits | Never Miss{% else %}{{ page_title }} | NVR Baits{% endif %}</title>
+    <meta name="description" content="{{ page_description | default: 'NVR Baits. Soft plastic swimbaits poured in small batches for light tackle. Never miss.' | escape }}">
+    <meta property="og:site_name" content="NVR Baits">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    {%- if template.name == 'product' and product.featured_image %}
+    <meta property="og:type" content="product">
+    <meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+    {%- endif %}
+    <style>html,body{background:#000;color:#fff;margin:0}</style>
+    {{ 'nvr-style.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+    <script>
+      window.__NVR__ = {
+        template: {{ template.name | json }},
+        handle: {% if template.name == 'product' %}{{ product.handle | json }}{% elsif template.name == 'collection' %}{{ collection.handle | json }}{% else %}null{% endif %},
+        variant: {% if template.name == 'product' %}{{ product.selected_or_first_available_variant.id | append: '' | json }}{% else %}null{% endif %},
+        dropAt: {% if settings.drop_date != blank %}{{ settings.drop_date | date: '%s' }}{% else %}null{% endif %},
+        dropName: {{ settings.drop_name | json }},
+        meshopt: {{ 'meshopt-on.js' | asset_url | json }},
+        assets: {
+          "black-widow-mfdC7JIw.jpg": {{ 'black-widow-mfdC7JIw.jpg' | asset_url | json }},
+          "bridge-at-sunset-cThqjF-G.webp": {{ 'bridge-at-sunset-cThqjF-G.webp' | asset_url | json }},
+          "customer-cobia-catch-em2Oytt8.webp": {{ 'customer-cobia-catch-em2Oytt8.webp' | asset_url | json }},
+          "customer-redfish-catch-CI_tMO5S.webp": {{ 'customer-redfish-catch-CI_tMO5S.webp' | asset_url | json }},
+          "customer-striped-bass-CcrVvrqs.webp": {{ 'customer-striped-bass-CcrVvrqs.webp' | asset_url | json }},
+          "double-redfish-catch-D5P_bR0t.webp": {{ 'double-redfish-catch-D5P_bR0t.webp' | asset_url | json }},
+          "fishing-boat-and-tackle-ByVNBiBB.webp": {{ 'fishing-boat-and-tackle-ByVNBiBB.webp' | asset_url | json }},
+          "hoodie-black-back-ClxID-Qz.webp": {{ 'hoodie-black-back-ClxID-Qz.webp' | asset_url | json }},
+          "hoodie-black-front-BHK5s4Hl.webp": {{ 'hoodie-black-front-BHK5s4Hl.webp' | asset_url | json }},
+          "hoodie-bone-back-BXmSXayP.webp": {{ 'hoodie-bone-back-BXmSXayP.webp' | asset_url | json }},
+          "hoodie-bone-front-CBIXGmHS.webp": {{ 'hoodie-bone-front-CBIXGmHS.webp' | asset_url | json }},
+          "marina-dusk-5akeYszU.webp": {{ 'marina-dusk-5akeYszU.webp' | asset_url | json }},
+          "model-viewer-PRejOu7-.js": {{ 'model-viewer-PRejOu7-.js' | asset_url | json }},
+          "offshore-fishing-action-C7tJKd0d.webp": {{ 'offshore-fishing-action-C7tJKd0d.webp' | asset_url | json }},
+          "offshore-twilight-pmuc7rYV.webp": {{ 'offshore-twilight-pmuc7rYV.webp' | asset_url | json }},
+          "open-water-sunset-BYI817Hu.webp": {{ 'open-water-sunset-BYI817Hu.webp' | asset_url | json }},
+          "snapback-black-back-D9vEdFdZ.webp": {{ 'snapback-black-back-D9vEdFdZ.webp' | asset_url | json }},
+          "snapback-black-front-BnEjENbX.webp": {{ 'snapback-black-front-BnEjENbX.webp' | asset_url | json }},
+          "snapback-bone-back-BNvFyijm.webp": {{ 'snapback-bone-back-BNvFyijm.webp' | asset_url | json }},
+          "snapback-bone-front-Be24vMQU.webp": {{ 'snapback-bone-front-Be24vMQU.webp' | asset_url | json }},
+          "sunset-bridge-CwfcI-Wf.webp": {{ 'sunset-bridge-CwfcI-Wf.webp' | asset_url | json }},
+          "waterfront-sunset-panorama-DzFXVnB0.webp": {{ 'waterfront-sunset-panorama-DzFXVnB0.webp' | asset_url | json }}
+        },
+        products: {
+          {%- paginate collections.all.products by 250 -%}
+          {%- for p in collections.all.products -%}
+            {{ p.handle | json }}: { title: {{ p.title | json }}, tags: {{ p.tags | json }}, type: {{ p.type | json }}, image: {% if p.featured_image %}{{ p.featured_image | image_url: width: 900 | json }}{% else %}null{% endif %}, description: {{ p.description | strip_html | strip_newlines | truncate: 320 | json }}, available: {{ p.available | json }}, options: {{ p.options | json }}, variants: [
+              {%- for v in p.variants -%}
+                { id: {{ v.id }}, available: {{ v.available | json }}, price: {{ v.price }}, options: {{ v.options | json }} }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ] }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+          {%- endpaginate -%}
+        }
+      };
+    </script>
+    {%- if template.name == 'product' %}
+    <script type="application/ld+json">{{ product | structured_data }}</script>
+    {%- endif %}
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="nvr-content" hidden>{{ content_for_layout }}</div>
+    <noscript><p style="padding:24px">NVR Baits needs JavaScript to show the shop. <a href="/collections/all" style="color:#ebb92a">Browse all products</a>.</p></noscript>
+    <script type="module" src="{{ 'nvr-app.js' | asset_url }}"></script>
+  </body>
+</html>

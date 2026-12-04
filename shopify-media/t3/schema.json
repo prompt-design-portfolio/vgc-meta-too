@@ -1,0 +1,31 @@
+[
+ {
+  "name": "theme_info",
+  "theme_name": "NVR Baits",
+  "theme_version": "1.1.0",
+  "theme_author": "NVR Baits",
+  "theme_documentation_url": "https://prompt-design-portfolio.github.io/vgc-meta-too/nvr-baits/",
+  "theme_support_url": "https://prompt-design-portfolio.github.io/vgc-meta-too/nvr-baits/"
+ },
+ {
+  "name": "Next drop",
+  "settings": [
+   {
+    "type": "paragraph",
+    "content": "Set a date to show a countdown on the home page. Leave the date empty to hide it."
+   },
+   {
+    "type": "text",
+    "id": "drop_name",
+    "label": "Name of the drop",
+    "default": "Batch 007"
+   },
+   {
+    "type": "text",
+    "id": "drop_date",
+    "label": "Drop date and time",
+    "info": "Write it like 2027-01-15 09:00. Uses your store's time zone."
+   }
+  ]
+ }
+]
